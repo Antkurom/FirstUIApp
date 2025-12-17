@@ -22,17 +22,25 @@ namespace FirstUIApp
         }
 
         private CurrencyTransferEventHandler CurrencyManager;
-        private Aplication LoadBeforeStart;
+        private LoadEventHandler loadEventHandler;
+        private InterestCalculateHandler _interestCalcasdas;
 
-        public void RegisterEventHandler(Aplication appHandle, CurrencyTransferEventHandler handler)
+        public void RegisterEventHandler(CurrencyTransferEventHandler handler)
         {
-            LoadBeforeStart = appHandle;
             CurrencyManager = handler;
+        }
+
+        public void RegisterEventHandler(LoadEventHandler _loadEventHandler) {
+            loadEventHandler = _loadEventHandler;
+        }
+
+        public void RegisterEventHandler(InterestCalculateHandler _handler) {
+            _interestCalcasdas = _loadEventHandler;
         }
 
         public void LoadAllCurrencies()
         {
-            LoadBeforeStart?.setAllCurrencies();
+            loadEventHandler?.Handle();
         }
 
         public Task UpdateCurrencyRates()

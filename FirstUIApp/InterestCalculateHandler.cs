@@ -6,23 +6,10 @@ namespace FirstUIApp
 {
     internal class InterestCalculateHandler
     {
-        private static InterestCalculateHandler _interestCalculateHandler = null!;
         private readonly MainForm _mainForm;
-        public static InterestCalculateHandler Instance
+        public InterestCalculateHandler(MainForm mainForm)
         {
-            get
-            {
-                if (_interestCalculateHandler == null)
-                {
-                    _interestCalculateHandler = new InterestCalculateHandler();
-                }
-
-                return _interestCalculateHandler;
-            }
-        }
-        private InterestCalculateHandler()
-        {
-            _mainForm = MainForm.Instance;
+            _mainForm = mainForm;
         }
     }
     public class InterestCalculateItem

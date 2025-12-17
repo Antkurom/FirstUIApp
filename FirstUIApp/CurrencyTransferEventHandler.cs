@@ -12,23 +12,13 @@ namespace FirstUIApp
     internal class CurrencyTransferEventHandler
     {
         private static CurrencyTransferEventHandler _currencyTransferEventHandler = null!;
-        private readonly MainForm _mainForm;        
-        public static CurrencyTransferEventHandler Instance
-        {
-            get
-            {
-                if (_currencyTransferEventHandler == null)
-                {
-                    _currencyTransferEventHandler = new CurrencyTransferEventHandler();
-                }
+        private readonly MainForm _mainForm;
 
-                return _currencyTransferEventHandler;
-            }
-        }
-        private CurrencyTransferEventHandler()
+        public CurrencyTransferEventHandler(MainForm mainForm) 
         {
-            _mainForm = MainForm.Instance;
+            _mainForm = mainForm;
         }
+
         public static async Task<List<ExchangeRate>> GetProducts()
         {
             IExchangeRateProvider provider = new EcbExchangeRateProvider();

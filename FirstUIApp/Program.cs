@@ -25,10 +25,12 @@ namespace FirstUIApp
             ApplicationConfiguration.Initialize();
 
             // Use the MainForm singleton instance so all singletons reference the same form
-            var mainForm = MainForm.Instance;
+            var mainForm = new MainForm();
 
             // Register singleton instances with the dispatcher
-            Dispatcher.Instance.RegisterEventHandler(Aplication.Instance, CurrencyTransferEventHandler.Instance);
+            Dispatcher.Instance.RegisterEventHandler(new CurrencyTransferEventHandler(mainForm));
+            Dispatcher.Instance.RegisterEventHandler(new loadEventHandler(mainForm));
+            Dispatcher.Instance.RegisterEventHandler(new InterestCalculateHandler(mainForm));
 
             Application.Run(mainForm);
         }
