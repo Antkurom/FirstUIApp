@@ -4,19 +4,6 @@ namespace FirstUIApp
 
     public partial class MainForm : Form
     {
-        private static MainForm _mainForm = null!;
-        public static MainForm Instance
-        {
-            get
-            {
-                if (_mainForm == null)
-                {
-                    _mainForm = new MainForm();
-                }
-
-                return _mainForm;
-            }
-        }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<ExchangeRate> ExchangeRatesGridView
         {
