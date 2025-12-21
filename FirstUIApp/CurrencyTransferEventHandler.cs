@@ -9,9 +9,11 @@ using System.Net.Http;
 
 namespace FirstUIApp
 {
+    // Handles exchange-rate retrieval and simple currency transfers between two
+    // selected currencies. It updates the MainForm's DataGridView data source and
+    // conversion result label.
     internal class CurrencyTransferEventHandler
     {
-        private static CurrencyTransferEventHandler _currencyTransferEventHandler = null!;
         private readonly MainForm _mainForm;
 
         public CurrencyTransferEventHandler(MainForm mainForm) 
@@ -19,6 +21,7 @@ namespace FirstUIApp
             _mainForm = mainForm;
         }
 
+        // Retrieve exchange rates from the provider and return them as a list.
         public static async Task<List<ExchangeRate>> GetProducts()
         {
             IExchangeRateProvider provider = new EcbExchangeRateProvider();
@@ -26,6 +29,7 @@ namespace FirstUIApp
             return eurRates.ToList();
         }
 
+        // Called to refresh rates and assign them to the main form (DataGridView)
         public async Task CurrencyRatesUpdate()
         {
             var rates = await GetProducts();
@@ -65,6 +69,7 @@ namespace FirstUIApp
         }
 
     }
+    // Simple POCO that represents an exchange rate used by the currency grid.
     public class ExchangeRate
     {
         public string CurrencyCode { get; set; }
@@ -84,6 +89,8 @@ namespace FirstUIApp
         }
     }
 
+    // Provider interface and ECB implementation. The implementation calls ECB's
+    // XML feed, parses currency nodes and returns a list of ExchangeRate objects.
     public interface IExchangeRateProvider
     {
         Task<IList<ExchangeRate>> GetCurrencyLiveRatesAsync(string exchangeRateCurrencyCode);
