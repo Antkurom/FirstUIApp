@@ -8,8 +8,9 @@ using System.Threading.Tasks;
 
 namespace FirstUIApp
 {
-    
-
+    // Program contains the application entry point. It is responsible for
+    // initializing application configuration, creating the main form and
+    // registering the handler instances with the Dispatcher singleton.
     internal static class Program
     {
         
@@ -29,7 +30,7 @@ namespace FirstUIApp
 
             // Register singleton instances with the dispatcher
             Dispatcher.Instance.RegisterEventHandler(new CurrencyTransferEventHandler(mainForm));
-            Dispatcher.Instance.RegisterEventHandler(new loadEventHandler(mainForm));
+            Dispatcher.Instance.RegisterEventHandler(new LoadEventHandler(mainForm));
             Dispatcher.Instance.RegisterEventHandler(new InterestCalculateHandler(mainForm));
 
             Application.Run(mainForm);
